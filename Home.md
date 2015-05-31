@@ -20,13 +20,14 @@ def sinc(x):
 `
 
 ### createLPF: ローパスフィルタのフィルタ係数
-`
-def createLPF(fe, delta):
     ローパスフィルタを設計する関数
     fe: エッジ周波数
     delta: 遷移帯域幅
     遷移帯域幅を満たすフィルタ係数の数を計算
     N+1が奇数になるように調整が必要
+
+
+    def createLPF(fe, delta):
 
     # 臨海帯域幅から必要なサンプル数(フィルタ係数)を算出
     N = round(3.1 / delta) - 1.
@@ -46,12 +47,13 @@ def createLPF(fe, delta):
         b[i] *= hanningWindow[i]
 
     return b
-`
 
-def createHPF(fe, delta):
-    """ハイパスフィルタを設計
-    fe: エッジ周波数, delta: 遷移帯域幅"""
 
+### ハイパスフィルタを設計
+fe: エッジ周波数, delta: 遷移帯域幅
+    
+    def createHPF(fe, delta):
+    
     # フィルタ係数の数を算出
     N = round(3.1 / delta) - 1
     print 'HPF:N=', N
@@ -72,8 +74,10 @@ def createHPF(fe, delta):
     return b
 
 
-def createBPF(fe1, fe2, delta):
-    """バンドパスフィルタの設計, fe1:エッジ周波数(低), fe2:エッジ周波数(高), delta:遷移帯域幅"""
+### バンドパスフィルタの設計
+    fe1:エッジ周波数(低), fe2:エッジ周波数(高), delta:遷移帯域幅
+
+    def createBPF(fe1, fe2, delta):
 
     # フィルタ係数の数を算出
     N = round(3.1 / delta) - 1
@@ -96,9 +100,11 @@ def createBPF(fe1, fe2, delta):
     return b
 
 
-def createBSF(fe1, fe2, delta):
-    """バンドストップフィルタの設計, fe1:エッジ周波数(低), fe2:エッジ周波数(高), delta:遷移帯域幅"""
+### バンドストップフィルタの設計
+fe1:エッジ周波数(低), fe2:エッジ周波数(高), delta:遷移帯域幅"""
 
+    def createBSF(fe1, fe2, delta):
+    
     # フィルタ係数の数を算出
     N = round(3.1 / delta) - 1
     # 係数の数を奇数にそろえる
