@@ -1,35 +1,32 @@
 
-`# coding: utf-8
-"""
-FIRフィルタ
+## FIRフィルタ
 ローパスフィルタ、ハイパスフィルタ、バンドパスフィルタ、バンドストップフィルタのメソッドがある.
 
-
-"""
 
 import wave
 import numpy as np
 from pylab import *
 from submod.submod import *
 
-
 FRAME_SIZE = 512
 
-
+### sinc関数
+`
 def sinc(x):
     if x == 0.0:
         return 1.0
     else:
         return np.sin(x) / x
+`
 
-
+### createLPF: ローパスフィルタのフィルタ係数
+`
 def createLPF(fe, delta):
-    """ローパスフィルタを設計する関数
+    ローパスフィルタを設計する関数
     fe: エッジ周波数
     delta: 遷移帯域幅
     遷移帯域幅を満たすフィルタ係数の数を計算
     N+1が奇数になるように調整が必要
-    """
 
     # 臨海帯域幅から必要なサンプル数(フィルタ係数)を算出
     N = round(3.1 / delta) - 1.
@@ -49,7 +46,7 @@ def createLPF(fe, delta):
         b[i] *= hanningWindow[i]
 
     return b
-
+`
 
 def createHPF(fe, delta):
     """ハイパスフィルタを設計
@@ -121,6 +118,7 @@ def createBSF(fe1, fe2, delta):
     return b
 
 
+### FIRフィルタ
 def fir(x, b):
     """FIR filtering
     x: in signal
@@ -177,4 +175,3 @@ if __name__ == '__main__':
 
     # 音声を保存
     # save(y, fs, 16, "white_noise_low_pass.wav")
-`
