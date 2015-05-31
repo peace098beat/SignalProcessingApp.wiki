@@ -141,7 +141,9 @@ def fir(x, b):
     return y
 
 
-if __name__ == '__main__':
+
+### Example
+    if __name__ == '__main__':
     # wf = wave.open("./audio/white_noise.wav", "r")
     wf = wave.open("./audio/white-noise-44100hz.wav", "r")
     printWaveInfo(wf)
