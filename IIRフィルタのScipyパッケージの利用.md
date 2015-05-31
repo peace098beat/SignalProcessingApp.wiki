@@ -1,4 +1,22 @@
-## ScipyでIIR
+## ScipyのIIRフィルタ関連関数
+
+- b,a = iirdesign()
+ - scipy.signal.iirdesign(wp, ws, gpass, gstop, analog=False, ftype='ellip', output='ba')
+
+ - Complete IIR digital and analog filter design.
+
+ - Given passband and stopband frequencies and gains, construct an analog or digital IIR filter of minimum order for a given basic type. Return the output in numerator, denominator (‘ba’) or pole-zero (‘zpk’) form.
+
+- b,a = iirfilter()
+
+ - scipy.signal.iirfilter(N, Wn, rp=None, rs=None, btype='band', analog=False, ftype='butter', output='ba')
+ 
+ - IIR digital and analog filter design given order and critical points.
+
+ - Design an Nth order digital or analog filter and return the filter coefficients in (B,A) (numerator, denominator) or (Z,P,K) form.
+
+
+## サンプルコード
 ### 参考
 [Python によるオーディオ処理](http://kaiseki-web.lhd.nifs.ac.jp/wiki/index.php/Python_%E3%81%AB%E3%82%88%E3%82%8B%E3%82%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AA%E5%87%A6%E7%90%86)
 
